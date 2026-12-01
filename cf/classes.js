@@ -348,7 +348,7 @@ class CFServer {
         this.finalGameEnd = 0;
         this.map = new CFMap(parsedMap.title, parsedMap.author).import(mapData);
         this.baseMap = new CFMap(parsedMap.title, parsedMap.author).import(mapData);
-        this.expiryTs = Date.now() + (expiry * 1000 * 60)
+        this.expiryTs = Date.now() + (expiryMin * 1000 * 60)
         console.log(`[0;32m+ [Game] New server hosted! | [0m Code: [94m${this.code}[0m Host: [94m${this.host.ign}[0m`);
     }
     end(reason) {
