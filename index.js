@@ -3100,28 +3100,24 @@ ${Array.from(interaction.fields.fields.values())
             if (interaction.user.id == user) {
                 if (category == 'levelicon') {
                     const lvl = parseInt(action.split('lvl')[1]);
-                    db[user].levelIcon = lvl;
+                    db[user].levelIcon = lvl; 
                     interaction.message.delete();
-                    if (!inGame.has(interaction.channel.id)) interaction.channel.send(`:white_check_mark: Set **Level Icon** to ${icons['lvl' + lvl]} **Level ${lvl}**`);
-                    return interaction.deferUpdate();
+                    if (!inGame.has(interaction.channel.id)) return await interaction.reply({ content: `:white_check_mark: Set **Level Icon** to ${icons['lvl' + lvl]} **Level ${lvl}**` , flags: 64});
                 }
                 if (category == 'embedcolor') {
                     db[user].settings.embedcolor = action;
                     interaction.message.delete();
-                    if (!inGame.has(interaction.channel.id)) interaction.channel.send(`:white_check_mark: Set **Embed Color** to **${displayEmbedColor(embedColors[action])}**`);
-                    return interaction.deferUpdate();
+                    if (!inGame.has(interaction.channel.id)) return await interaction.reply({ content: `:white_check_mark: Set **Embed Color** to **${displayEmbedColor(embedColors[action])}**` , flags: 64});   
                 }
                 if (category == 'profileviews') {
                     db[user].settings.profileviews = !db[user].settings.profileviews;
                     interaction.message.delete();
-                    if (!inGame.has(interaction.channel.id)) interaction.channel.send(`:white_check_mark: Set **Profile Views** to ${db[user].settings.profileviews ? ':white_check_mark: **Enabled**' : '✖️ **Disabled**'}`); 
-                    return interaction.deferUpdate();
+                    if (!inGame.has(interaction.channel.id)) return await interaction.reply({ content: `:white_check_mark: Set **Profile Views** to ${db[user].settings.profileviews ? ':white_check_mark: **Enabled**' : '✖️ **Disabled**'}` , flags: 64}); 
                 }
                 if (category == 'anonmode') {
                     db[user].settings.anonymous = !db[user].settings.anonymous;
                     interaction.message.delete();
-                    if (!inGame.has(interaction.channel.id)) interaction.channel.send(`:white_check_mark: Set **Anonymous Mode** to ${db[user].settings.profileviews ? ':white_check_mark: **Enabled**' : '✖️ **Disabled**'}`);
-                    return interaction.deferUpdate();
+                    if (!inGame.has(interaction.channel.id)) return await interaction.reply({content: `:white_check_mark: Set **Anonymous Mode** to ${db[user].settings.profileviews ? ':white_check_mark: **Enabled**' : '✖️ **Disabled**'}`, flags: 64});
                 }
 
             }
