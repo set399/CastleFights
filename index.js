@@ -3114,7 +3114,7 @@ ${Array.from(interaction.fields.fields.values())
                 if (category == 'profileviews') {
                     db[user].settings.profileviews = !db[user].settings.profileviews;
                     interaction.message.delete();
-                    if (!inGame.has(interaction.channel.id)) interaction.channel.send(`:white_check_mark: Set **Profile Views** to ${db[user].settings.profileviews ? ':white_check_mark: **Enabled**' : '✖️ **Disabled**'}`);
+                    if (!inGame.has(interaction.channel.id)) interaction.channel.send(`:white_check_mark: Set **Profile Views** to ${db[user].settings.profileviews ? ':white_check_mark: **Enabled**' : '✖️ **Disabled**'}`); 
                     return interaction.deferUpdate();
                 }
                 if (category == 'anonmode') {
@@ -3489,8 +3489,8 @@ Type \`?lobby\` to view this menu again!
 # Enjoy your stay and have fun playing! :D :tada:
                             `)
                             .setColor('Green')
-                            .setFooter({ text: `?register | User ${ign} created account at ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()} (#${Object.keys(db).length})` })
-                    ]
+                            .setFooter({ text: `?register | Welcome to Castle Fights! (#${Object.keys(db).length})` })
+                    ], flags: 64
 });
             }
         } catch (error) {
@@ -3562,12 +3562,12 @@ What this means for you:
             if (interaction.isFromMessage() && interaction.message) {
                 await interaction.deferUpdate();
                 await interaction.message.delete();
-                return interaction.channel.send({
+                return interaction.reply({
                     embeds: [
                         new EmbedBuilder()
                             .setTitle(`:hammer: Banned user \`@${db[banUser].name}\` for \`${reason}\``)
                             .setColor('Green')
-                    ]
+                    ], flags: 64
                 });
             }
         } catch (error) {
